@@ -22,3 +22,15 @@ abort 'History scan needs full history and submodules' unless checkout.fetch('wi
   'fetch-depth' => 0, 'submodules' => 'recursive'
 }
 puts 'Workflow economy and test-prerequisite checks passed.'
+
+release = YAML.load_file('.github/workflows/release-macos.yml')
+release_events = release['on'] || release[true]
+abort 'Release must be manual' unless release_events.keys == ['workflow_dispatch']
+abort 'Release must not be cancelled mid-signing/notarization' if release.fetch('concurrency').fetch('cancel-in-progress')
+release_jobs = release.fetch('jobs')
+abort 'Signing must wait for Linux credential and rights checks' unless release_jobs.fetch('build').fetch('needs') == 'prepare'
+abort 'Apple queue wait must run on Linux' unless release_jobs.fetch('wait').fetch('runs-on') == 'ubuntu-latest'
+abort 'Stapling requires accepted notarization' unless release_jobs.fetch('staple').fetch('needs') == 'wait'
+abort 'Publishing requires successful stapling' unless release_jobs.fetch('publish').fetch('needs') == 'staple'
+abort 'Credential preflight must not use a paid Mac' unless release_jobs.fetch('prepare').fetch('runs-on') == 'ubuntu-latest'
+puts 'Notarized release economy and stage-order checks passed.'

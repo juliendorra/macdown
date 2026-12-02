@@ -6,6 +6,7 @@ node --check MacDown/Resources/Extensions/preview-update.js
 node --check MacDown/Resources/Extensions/preview-edit.js
 node Tests/Portable/preview-edit-tests.js
 python3 -m unittest discover -s Tests/Pipeline -p '*_tests.py'
+python3 Scripts/distribution_materials.py check
 ruby Tests/Pipeline/workflow-tests.rb
 python3 - <<'PY'
 import ast
