@@ -1,0 +1,32 @@
+{
+  "components": [
+    {
+      "name": "JJPluralForm",
+      "version": "2.1",
+      "url": "https://codeload.github.com/junjie/JJPluralForm/tar.gz/refs/tags/2.1",
+      "sha256": "2fb40143d6b13971d446a93ae2011ac25de04b78ffd5203223b3ecdffceb3561",
+      "archive": "JJPluralForm-2.1.tar.gz"
+    },
+    {
+      "name": "viz.js",
+      "version": "1.3.0",
+      "url": "https://codeload.github.com/mdaines/viz.js/tar.gz/refs/tags/v1.3.0",
+      "sha256": "b3734078a080087d8394fc73eb7ad689c54d774f1d45235167976a60262d320a",
+      "archive": "viz-js-1.3.0.tar.gz"
+    },
+    {
+      "name": "Graphviz",
+      "version": "2.38.0",
+      "url": "https://gitlab.com/graphviz/graphviz/-/archive/2.38.0/graphviz-2.38.0.tar.gz",
+      "sha256": "e94f17532775def6836f0a489f95eb9787e1a3d4e69f1302ed94bcda7674537d",
+      "archive": "Graphviz-2.38.0.tar.gz"
+    },
+    {
+      "name": "mermaid",
+      "version": "8.4.3",
+      "url": "https://registry.npmjs.org/mermaid/-/mermaid-8.4.3.tgz",
+      "sha256": "6a0d8ec58f28c12734b3c905975ae8d14a9e0b39f52a899a5d04349a526b8e6d",
+      "archive": "mermaid-8.4.3.tar.gz"
+    }
+  ]
+}

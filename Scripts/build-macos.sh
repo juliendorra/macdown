@@ -48,6 +48,7 @@ for runtime in "$app"/Contents/Frameworks/{XCT*,XCUnit,XCUIAutomation,Testing,_T
 done
 # Sign nested executable bundles first, then the app. This local signature
 # requires no Apple account and does not claim notarization.
+python3 Scripts/distribution_materials.py bundle --app "$app"
 while IFS= read -r -d '' item; do
   codesign --force --sign - "$item"
 done < <(find "$app/Contents/Frameworks" -depth \( -name '*.xpc' -o -name '*.app' -o -name '*.framework' \) -print0)

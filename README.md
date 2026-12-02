@@ -4,10 +4,13 @@ This is a modernized version of [MacDown](https://github.com/MacDownApp/macdown)
 the open source Markdown editor for macOS. It targets macOS 13 or later and
 builds for Apple Silicon and Intel.
 
-The changes were made through repeated rounds of optimization and testing:
-measure rendering speed and memory use, change the code, run checks, and compare
-again. The work keeps MacDown's editor, preferences, and document features while
-updating the app for current macOS.
+I like MacDown and wanted to keep it useful for me and others. This fork contains
+the fixes I made and my work to make it faster and lighter.
+
+I used repeated rounds of optimization and testing: measure rendering speed and
+memory use, change the code, run checks, and compare again. The work keeps
+MacDown's editor, preferences, and document features while updating the app for
+current macOS.
 
 ## Changes in this version
 
@@ -22,20 +25,24 @@ updating the app for current macOS.
 
 ## Get the app
 
-Download the app from this fork's
-[GitHub releases](https://github.com/juliendorra/macdown/releases).
-Unzip `MacDown-0.8.1-macOS.zip` and move `MacDown.app` to Applications.
-The download runs on Apple Silicon and Intel Macs with macOS 13 or later.
+A public notarized download is being prepared on this fork's
+[GitHub releases](https://github.com/juliendorra/macdown/releases) page.
+The current release is still a draft. Once published, unzip
+`MacDown-0.8.1-macOS.zip` and move `MacDown.app` to Applications.
+The app runs on Apple Silicon and Intel Macs with macOS 13 or later.
 
 You can also build it locally using the instructions below, or run the optional Mac build in
 [GitHub Actions](https://github.com/juliendorra/macdown/actions/workflows/ci.yml).
-Select the branch you want to build and enable **Build and test the universal
-Mac app**. Download the resulting `MacDown-macOS-*` artifact, unzip the app, and
+Select the branch you want to build and enable the native tests and universal
+app option. Download the resulting `MacDown-macOS-*` artifact, unzip the app, and
 move it to Applications.
 
-The app is signed locally without an Apple developer certificate and is not
-notarized. The original project's releases and Homebrew package do not contain
-this fork's changes.
+The existing draft and development builds are ad hoc signed and are not
+notarized. The separate notarized-release workflow requires a Developer ID
+Application certificate, Apple acceptance, and Gatekeeper validation before it
+can publish a trusted download. See [distribution status](docs/distribution.md).
+The original project's releases and Homebrew package do not contain this fork's
+changes.
 
 ## Editing in the preview
 
@@ -206,9 +213,16 @@ use the original project's update feed or signing key for this fork.
 
 ## License and credits
 
-MacDown is released under the MIT License. This fork builds on the original
+MacDown and this fork's changes use the [MIT license](LICENSE.md). Third-party
+components retain their own terms; see [credits](CREDITS.md) and
+[third-party notices](THIRD_PARTY_NOTICES.md). Built apps include these notices
+and the licenses generated from their locked CocoaPods dependencies.
+
+This fork builds on the original
 [MacDown project](https://github.com/MacDownApp/macdown), inspired by
-[Mou](http://mouapp.com). Some bundled themes and styles also come from Mou.
+[Mou](http://mouapp.com). Historical Mou themes and styles with undocumented
+permission terms are excluded from this distribution. Custom themes and styles
+remain supported.
 Copyright notices and third-party licenses are in [LICENSE](LICENSE).
 
 Translations are maintained through the original project's

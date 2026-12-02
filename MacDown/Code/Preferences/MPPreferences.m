@@ -31,8 +31,8 @@ static CGFloat    const kMPDefaultEditorHorizontalInset = 15.0;
 static CGFloat    const kMPDefaultEditorVerticalInset = 30.0;
 static CGFloat    const kMPDefaultEditorLineSpacing = 3.0;
 static BOOL       const kMPDefaultEditorSyncScrolling = YES;
-static NSString * const kMPDefaultEditorThemeName = @"Tomorrow+";
-static NSString * const kMPDefaultHtmlStyleName = @"GitHub2";
+static NSString * const kMPDefaultEditorThemeName = @"Solarized (Light)";
+static NSString * const kMPDefaultHtmlStyleName = @"GitHub-2020";
 
 
 @implementation MPPreferences
